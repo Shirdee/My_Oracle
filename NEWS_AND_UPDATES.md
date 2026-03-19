@@ -10,6 +10,46 @@
 
 ## Active Announcements
 
+### [ACTIVE] Visual Setup Guide Now Available
+**date: 2026-12-31**
+A styled, interactive HTML version of the setup guide is now included in the repo: `README.html`. Open it in any browser for a visual walkthrough with tabbed platform setup, news timeline, and FAQ accordion. Same content as `README.md`, but easier to navigate.
+
+### [ACTIVE] CPTO Agent Foundry v3.1 Released — March 19, 2026
+**date: 2026-06-30**
+The **CPTO Agent Foundry** is now available in the course knowledge (`knowledge/CPTO_Agent_Foundry.md`). This is a standalone script that generates customized CPTO (Chief Product & Technology Officer) agents for your project.
+
+**How to use it:**
+1. Open a **new Claude chat** (not the Oracle — a blank chat)
+2. Upload `CPTO_Agent_Foundry.md` or paste it as the system prompt
+3. Say "hello" — the Foundry takes over and walks you through a guided questionnaire
+4. It generates a complete, paste-ready CPTO agent system prompt tailored to your project
+
+**What's new in v3.1:**
+- Dynamic intake questionnaire — adapts to what you provide (upload PRDs for fast-path, or answer step by step)
+- Domain-specific question branches for 8 verticals (Healthcare, FinTech, Security, EdTech, AI/ML, B2B SaaS, Consumer/Gaming, IoT)
+- GBU self-review — the Foundry evaluates its own output before delivering
+- Owned files table + directory convention in every generated agent
+- Post-forge options: test the agent, generate Sprint 0, spawn team agents
+
+**Important:** The old CTO Factory file had SynaptixLabs-specific references — this version is fully generic and works for any project.
+
+### [ACTIVE] Practical Tips: Claude Code Commands + Project Setup
+**date: 2026-06-30**
+Based on workshop Q&A — common gotchas and how to fix them:
+
+**Claude Code slash commands (`/cto`, etc.) not working?**
+- Commands must be in your **project's** `.claude/commands/` directory
+- Example: `projects/MyProject/.claude/commands/cto.md`
+- You must launch Claude Code **from the project root** — the folder that contains `.claude/`
+- If you `cd` to the wrong directory, Claude Code won't find the commands
+
+**Scaffold vs Demo project:**
+- The **Scaffold** (`AIcademy-scaffold`) is a template — click "Use this template" on GitHub to create your project from it
+- The **Memory Game Demo** (`memory-game-demo`) is a finished example built from the scaffold — use it as reference, not as your starting point
+
+**Course PDFs not needed:**
+- All course content is already in `AICADEMY_UNIFIED_KNOWLEDGE_BASE.md` — no need to upload separate PDFs
+
 ### [ACTIVE] Workshop 1 Kicked Off — March 17, 2026
 **date: 2026-04-30**
 The first "From Prompt to A(I) Project" workshop is live! Led by Avi Rabinowitz with Yifat Regular (NEAT R&D Program Manager) coordinating. The workshop is interactive — teams build real projects using Vibe Coding + AI Agents, with a project competition at the end.

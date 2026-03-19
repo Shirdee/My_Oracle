@@ -2,6 +2,8 @@
 
 > **Your team's AI-powered learning companion for the AIcademy by NEAT course series.**
 > Covers: AI Fundamentals, Prompt Engineering, Vibe Coding, AI Product Management, and Agent Architecture.
+>
+> 📄 **Prefer a visual guide?** Open `README.html` in your browser for a styled, interactive version of this document.
 
 ---
 
@@ -21,18 +23,19 @@ It runs inside **Claude Projects**, **Google Gemini Gems**, or **ChatGPT Project
 ## Repo Structure
 
 ```
-instructor-agent/
+course-materials/
 ├── README.md                           ← You are here (setup instructions)
+├── README.html                         ← Visual guide — open in browser (same content, styled)
 ├── SYSTEM_PROMPT.md                    ← The Oracle's system prompt (paste into your AI platform)
 ├── NEWS_AND_UPDATES.md                 ← Active announcements (update anytime)
 ├── knowledge/                          ← Upload ALL files in this folder as project knowledge
 │   ├── AICADEMY_UNIFIED_KNOWLEDGE_BASE.md   ← Core knowledge base (all course content)
-│   └── COURSE_KNOWLEDGE_INDEX.md            ← Topic cross-reference index
-├── examples/                           ← Real project examples from the course
-│   ├── 01_CTO_Agent.md                      ← Complete CTO agent prompt (The Arcane Vault)
-│   └── 03_Arcane_UI_Kit_Spec.md             ← Design system spec example
-└── course-materials/                   ← Original slide decks (add your PDFs here)
-    └── .gitkeep
+│   ├── COURSE_KNOWLEDGE_INDEX.md            ← Topic cross-reference index
+│   └── CPTO_Agent_Foundry.md                ← CPTO Agent Factory — generates project-specific CPTO agents
+├── examples/                           ← Real project examples (upload for richer Oracle context)
+│   ├── 01_CTO_Agent.md                      ← Example: CTO agent prompt (The Arcane Vault project)
+│   └── 03_Arcane_UI_Kit_Spec.md             ← Example: Design system spec (The Arcane Vault project)
+└── .gitignore
 ```
 
 ---
@@ -50,11 +53,10 @@ Claude Projects give you the best experience — system prompts + uploaded knowl
 | **1** | Go to [claude.ai](https://claude.ai) → **Projects** → **New Project** |
 | **2** | **Name:** `AIcademy Oracle` |
 | **3** | **Project Instructions:** Open `SYSTEM_PROMPT.md` from this repo. Copy the entire contents. Paste into the "Project Instructions" field. |
-| **4** | **Project Knowledge:** Click "Add content" → Upload **all files** from the `knowledge/` folder: `AICADEMY_UNIFIED_KNOWLEDGE_BASE.md` and `COURSE_KNOWLEDGE_INDEX.md` |
+| **4** | **Project Knowledge:** Click "Add content" → Upload **all files** from the `knowledge/` folder: `AICADEMY_UNIFIED_KNOWLEDGE_BASE.md`, `COURSE_KNOWLEDGE_INDEX.md`, and `CPTO_Agent_Foundry.md` |
 | **5** | **(Optional) Add examples:** Also upload the files from `examples/` — these give the Oracle real project context to reference |
-| **6** | **(Optional) Add course PDFs:** If you have the original slide decks (`AI_for_Product_Managers.pdf`, `Webinar2_Vibe_Coding_101_1.pdf`), upload those too for maximum coverage |
-| **7** | **Add news:** Upload `NEWS_AND_UPDATES.md` as project knowledge |
-| **8** | **Test it:** Start a new conversation in the project. Say "Hi" — the Oracle should greet you, surface any active news, and offer structured options. |
+| **6** | **Add news:** Upload `NEWS_AND_UPDATES.md` as project knowledge |
+| **7** | **Test it:** Start a new conversation in the project. Say "Hi" — the Oracle should greet you, surface any active news, and offer structured options. |
 
 **Sharing with your team:**
 - Claude Projects can be shared with team members on Claude Team/Enterprise plans
@@ -74,7 +76,7 @@ Gemini Gems let you create custom AI assistants with instructions and uploaded f
 | **2** | **Name:** `AIcademy Oracle` |
 | **3** | **Instructions:** Open `SYSTEM_PROMPT.md`. Copy everything. Paste into the Gem's instructions field. |
 | **4** | **Uploaded files:** Upload the files from `knowledge/` folder. Gemini Gems support file uploads for grounding. |
-| **5** | **(Optional)** Upload `examples/` files and course PDFs if available. |
+| **5** | **(Optional)** Upload `examples/` files for richer context. |
 | **6** | Upload `NEWS_AND_UPDATES.md` |
 | **7** | **Save** the Gem. |
 | **8** | **Test:** Open the Gem and say "Hi". |
@@ -98,7 +100,7 @@ ChatGPT Projects (available on Plus/Team/Enterprise) support custom instructions
 | **2** | **Name:** `AIcademy Oracle` |
 | **3** | **Instructions:** Open `SYSTEM_PROMPT.md`. Copy everything. Paste into the project's "Instructions" field. |
 | **4** | **Files:** Click "Add files" → Upload all files from `knowledge/` folder |
-| **5** | **(Optional)** Upload `examples/` files and course PDFs |
+| **5** | **(Optional)** Upload `examples/` files for richer context |
 | **6** | Upload `NEWS_AND_UPDATES.md` |
 | **7** | **Test:** Start a chat in the project and say "Hi". |
 
@@ -143,6 +145,11 @@ terms in English (LLM, prompt, agent, RAG, TDD, etc.). Code stays in English.
 
 KNOWLEDGE: All course content is in AICADEMY_UNIFIED_KNOWLEDGE_BASE.md. 
 Consult it for accuracy. Cross-reference with COURSE_KNOWLEDGE_INDEX.md.
+
+CPTO FOUNDRY: CPTO_Agent_Foundry.md is a standalone agent generator. When 
+students ask about creating a CTO/CPTO agent, direct them to open a new 
+blank chat, upload or paste the Foundry file, and say "hello" — it walks 
+them through creating a customized agent for their project.
 ```
 
 ---
@@ -190,10 +197,11 @@ After setup, test with these prompts:
 
 | Test | Expected Behavior |
 |------|-------------------|
-| "Hi" | Warm greeting + active news + structured options |
+| "Hi" | Warm greeting + active news (CPTO Foundry v3.1, workshop info) + structured options |
 | "What is vibe coding?" | Direct answer + source reference (Vibe Coding 101) + offer to go deeper |
 | "Explain the GBU framework" | 3-part explanation + 6 criteria + worked example + offer to create cheat sheet |
-| "Help me write a CTO agent prompt" | Asks about your project, then generates from template |
+| "How do I create a CPTO for my project?" | Explains the Foundry, directs to open a new blank chat with the file, explains the flow |
+| "What's new?" | Surfaces all active + pinned news items |
 | "What can you do?" | Lists capabilities: explain, create, guide, practice |
 | "מה זה prompt engineering?" | Responds in Hebrew, keeps technical terms in English |
 
@@ -213,6 +221,36 @@ If any test fails, check that:
 | System prompt too long for Gemini/ChatGPT | Platform instruction limit | Use the condensed prompt (§ Condensed Prompt) |
 | Oracle responds in English to Hebrew | System prompt missing Hebrew rules | Ensure full SYSTEM_PROMPT.md was pasted (Section 9) |
 | Oracle quizzes or tests the student | System prompt incomplete | Re-paste — the "Oracle, not examiner" rule is in Section 0 |
+
+---
+
+## FAQ — Common Student Questions
+
+### Q: How do I create a CTO/CPTO for my project?
+
+Use the **CPTO Agent Foundry** (`knowledge/CPTO_Agent_Foundry.md`). Open a new Claude chat (or Claude Project), paste or upload the Foundry file as the system prompt, and say "hello". It will walk you through a guided questionnaire and generate a complete, customized CPTO agent prompt for your project. Yes — you generate a new CPTO for **each project** using this master file.
+
+### Q: Claude Code doesn't recognize my `/cto` command — what's wrong?
+
+Claude Code slash commands only work when:
+1. The commands are in your **project's** `.claude/commands/` directory (e.g., `projects/MyProject/.claude/commands/cto.md`)
+2. You launch Claude Code **from the project root** (the directory that contains `.claude/`)
+
+If you're running Claude Code from a parent folder or a different directory, it won't find the commands. `cd` into your project root first, then run `claude`.
+
+### Q: What's the difference between the Scaffold and the Memory Game Demo?
+
+The **Scaffold** (`AIcademy-scaffold`) is the generic **template** — you create new projects from it using GitHub's "Use this template" button. It gives you the folder structure, agent configs, docs templates, and CI setup — but no product-specific code.
+
+The **Memory Game Demo** (`memory-game-demo`) is a **working example** that was created FROM the scaffold. It shows what a completed project looks like after following the 8-step process.
+
+### Q: Do I need to upload the course PDFs?
+
+No. All course content has been consolidated into `AICADEMY_UNIFIED_KNOWLEDGE_BASE.md`. The PDFs are not required for the Oracle or for your projects.
+
+### Q: The example CTO Agent (01_CTO_Agent.md) is for "The Arcane Vault" — should I copy it?
+
+No — that file is a **reference example** showing what a finished CTO agent looks like for a specific project. For your own project, use the **CPTO Agent Foundry** to generate a customized agent. The Foundry will ask about your specific stack, team, constraints, and domain.
 
 ---
 
@@ -254,5 +292,5 @@ To add new course sessions or update content:
 
 ---
 
-*AIcademy by NEAT · Oracle Setup Guide v2.0*
+*AIcademy by NEAT · Oracle Setup Guide v2.1*
 *© 2026 SynaptixLabs / NEAT Applied Tech*

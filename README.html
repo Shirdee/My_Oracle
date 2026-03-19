@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIcademy Oracle — Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0e1a;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2236;
+    --bg-elevated: #1e2942;
+    --border: #2a3550;
+    --border-glow: #3b82f6;
+    --accent: #60a5fa;
+    --accent-bright: #93c5fd;
+    --accent-dim: #2563eb;
+    --gold: #fbbf24;
+    --gold-dim: #92711a;
+    --green: #34d399;
+    --green-dim: #065f46;
+    --orange: #fb923c;
+    --orange-dim: #7c3a12;
+    --red: #f87171;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-faint: #64748b;
+    --text-ghost: #475569;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 40px rgba(59,130,246,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(170deg, #0f172a 0%, #0a0e1a 40%, #0d1424 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeIn 0.6s ease;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 16px;
+    animation: fadeIn 0.6s ease 0.1s both;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-bright); }
+  .hero p.subtitle {
+    font-size: 1.15rem; color: var(--text-muted);
+    max-width: 600px; margin: 0 auto 32px;
+    animation: fadeIn 0.6s ease 0.2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    animation: fadeIn 0.6s ease 0.3s both;
+  }
+  .hero-actions a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-primary { background: var(--accent-dim); color: #fff; border: 1px solid var(--accent); }
+  .btn-primary:hover { background: var(--accent); color: #0a0e1a; box-shadow: 0 0 24px rgba(59,130,246,0.3); }
+  .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--text-faint); color: var(--text); background: var(--bg-card); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 60px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .section-desc { color: var(--text-muted); max-width: 640px; margin-bottom: 36px; }
+
+  /* ─── NEWS TIMELINE ─── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--border));
+    border-radius: 1px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.25s ease;
+  }
+  .timeline-item:hover { border-color: var(--border-glow); box-shadow: var(--shadow-glow); transform: translateY(-1px); }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    box-sizing: border-box;
+    left: -38px; top: 50%;
+    transform: translateY(-50%);
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    background: var(--bg-deep);
+  }
+  .timeline-item.new::before { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .tl-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .tl-tag.active { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .tl-tag.pinned { background: rgba(251,191,36,0.12); color: var(--gold); border: 1px solid rgba(251,191,36,0.2); }
+  .tl-tag.new-release { background: rgba(96,165,250,0.15); color: var(--accent-bright); border: 1px solid rgba(96,165,250,0.25); }
+  .tl-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .tl-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-faint); margin-bottom: 10px; }
+  .tl-body { font-size: 0.9rem; color: var(--text-muted); }
+  .tl-body ul { padding-left: 18px; margin-top: 8px; list-style: none; }
+  .tl-body li { margin-bottom: 4px; position: relative; padding-left: 4px; }
+  .tl-body li::before {
+    content: '•';
+    position: absolute;
+    left: -14px;
+    top: 0;
+    color: var(--text-faint);
+    line-height: inherit;
+  }
+  .tl-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    background: rgba(96,165,250,0.1);
+    color: var(--accent-bright);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .tl-body strong { color: var(--text); font-weight: 600; }
+
+  /* ─── SETUP TABS ─── */
+  .tab-bar {
+    display: flex; gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none; background: transparent;
+    color: var(--text-faint);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text-muted); background: var(--bg-elevated); }
+  .tab-btn.active { color: #fff; background: var(--accent-dim); box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .step-list { counter-reset: step; }
+  .step-item {
+    display: flex; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(42,53,80,0.5);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; font-weight: 600;
+    color: var(--accent);
+  }
+  .step-content { flex: 1; }
+  .step-content strong { color: #fff; }
+  .step-content p { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ─── STRUCTURE TREE ─── */
+  .tree-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .tree-block .file { color: var(--accent-bright); }
+  .tree-block .desc { color: var(--text-faint); font-style: italic; }
+  .tree-block .folder { color: var(--gold); font-weight: 600; }
+  .tree-block .new-tag {
+    display: inline-block;
+    background: rgba(52,211,153,0.15);
+    color: var(--green);
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-left: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+  }
+  .faq-item:hover { border-color: rgba(96,165,250,0.3); }
+  .faq-q {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .faq-q .chevron {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    color: var(--text-faint);
+    transition: transform 0.25s ease;
+  }
+  .faq-item.open .faq-q .chevron { transform: rotate(90deg); color: var(--accent); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 20px;
+  }
+  .faq-item.open .faq-a {
+    max-height: 400px;
+    padding: 0 20px 16px;
+  }
+  .faq-a p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+  .faq-a code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    background: rgba(96,165,250,0.1);
+    color: var(--accent-bright);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* ─── CARDS GRID ─── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: all 0.25s ease;
+  }
+  .card:hover { border-color: var(--border-glow); box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+  .card-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .card-icon.blue { background: rgba(59,130,246,0.12); }
+  .card-icon.green { background: rgba(52,211,153,0.12); }
+  .card-icon.gold { background: rgba(251,191,36,0.12); }
+  .card-icon.orange { background: rgba(251,146,60,0.12); }
+  .card h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .card p { font-size: 0.88rem; color: var(--text-muted); }
+
+  /* ─── PINNED STRIP ─── */
+  .pinned-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .pinned-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(251,191,36,0.15);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .pinned-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .pinned-card p, .pinned-card li { font-size: 0.85rem; color: var(--text-muted); }
+  .pinned-card ul { padding-left: 16px; margin-top: 6px; }
+  .pinned-card li { margin-bottom: 3px; }
+  .pinned-card code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    background: rgba(251,191,36,0.08);
+    color: var(--gold);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ─── PLATFORM TABLE ─── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 0.88rem;
+  }
+  .compare-table th {
+    background: var(--bg-elevated);
+    color: var(--text-faint);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .compare-table td {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .compare-table tr:hover td { background: rgba(59,130,246,0.03); }
+  .compare-table .rec { color: var(--green); font-weight: 600; }
+  .check { color: var(--green); }
+  .limited { color: var(--orange); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .hero { padding: 60px 20px 40px; }
+    section { padding: 40px 0; }
+    .timeline { padding-left: 32px; }
+    .timeline::before { left: 8px; }
+    .timeline-item::before { left: -30px; width: 12px; height: 12px; }
+    .tab-btn { font-size: 12px; padding: 8px 12px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .pinned-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> v2.1 — March 2026</div>
+    <h1>AIcademy <em>Oracle</em></h1>
+    <p class="subtitle">Your AI-powered knowledge companion for the AIcademy by NEAT course series. Ask anything. Create anything. Ship your project.</p>
+    <div class="hero-actions">
+      <a href="#setup" class="btn-primary">⚡ Quick Setup</a>
+      <a href="#news" class="btn-ghost">📢 What's New</a>
+      <a href="#faq" class="btn-ghost">💬 FAQ</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ CAPABILITIES ═══════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">What the Oracle Does</div>
+    <p class="section-desc">Built on the full AIcademy course library — AI fundamentals, prompt engineering, vibe coding, AI product management, and agent architecture.</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon blue">💡</div>
+        <h3>Explain Any Topic</h3>
+        <p>LLMs, prompt engineering, agents, RAG, vibe coding — with source references to specific sessions and slides.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">📄</div>
+        <h3>Create Deliverables</h3>
+        <p>PDFs, presentations, cheat sheets, interactive HTML pages — generated on demand from course material.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon gold">🏗️</div>
+        <h3>Guide Your Project</h3>
+        <p>Walk through the scaffold, fill in PRDs and CLAUDE.md, apply GBU reviews to your work.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange">🤖</div>
+        <h3>Forge CPTO Agents</h3>
+        <p>Use the CPTO Foundry to generate a customized project agent — guided questionnaire, domain-aware, paste-ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REPO STRUCTURE ═══════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">Repository</div>
+    <div class="section-title">What's in the Box</div>
+    <p class="section-desc">All the files you need. Upload <code>knowledge/</code> to your AI platform and paste the system prompt.</p>
+    <div class="tree-block"><span class="folder">course-materials/</span>
+├── <span class="file">README.md</span>                            <span class="desc">← Setup instructions</span>
+├── <span class="file">SYSTEM_PROMPT.md</span>                     <span class="desc">← Paste into your AI platform</span>
+├── <span class="file">NEWS_AND_UPDATES.md</span>                  <span class="desc">← Live announcements</span>
+├── <span class="folder">knowledge/</span>                          <span class="desc">← Upload ALL of these</span>
+│   ├── <span class="file">AICADEMY_UNIFIED_KNOWLEDGE_BASE.md</span> <span class="desc">← Core course content</span>
+│   ├── <span class="file">COURSE_KNOWLEDGE_INDEX.md</span>         <span class="desc">← Topic cross-reference</span>
+│   └── <span class="file">CPTO_Agent_Foundry.md</span>             <span class="desc">← Agent generator</span> <span class="new-tag">new</span>
+├── <span class="folder">examples/</span>                           <span class="desc">← Reference implementations</span>
+│   ├── <span class="file">01_CTO_Agent.md</span>                   <span class="desc">← Example: Arcane Vault CTO</span>
+│   └── <span class="file">03_Arcane_UI_Kit_Spec.md</span>          <span class="desc">← Example: Design system spec</span>
+└── <span class="file">.gitignore</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ NEWS ═══════════ -->
+<section id="news">
+  <div class="container">
+    <div class="section-label">News & Updates</div>
+    <div class="section-title">What's New</div>
+    <p class="section-desc">Latest announcements and releases. The Oracle surfaces active items automatically at conversation start.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item new">
+        <span class="tl-tag active">Active</span>
+        <div class="tl-title">Visual Setup Guide Now Available</div>
+        <div class="tl-date">March 19, 2026</div>
+        <div class="tl-body">
+          <p>You're looking at it! A styled, interactive HTML version of the setup guide is now included in the repo: <code>README.html</code>. Open it in any browser for tabbed platform setup, news timeline, and FAQ accordion. Same content as <code>README.md</code>, easier to navigate.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item new">
+        <span class="tl-tag new-release">New Release</span>
+        <div class="tl-title">CPTO Agent Foundry v3.1</div>
+        <div class="tl-date">March 19, 2026</div>
+        <div class="tl-body">
+          <p>The <strong>CPTO Agent Foundry</strong> is now in course knowledge. A standalone script that generates customized CPTO agents for your project.</p>
+          <ul>
+            <li><strong>How:</strong> Open a new blank Claude chat → upload <code>CPTO_Agent_Foundry.md</code> → say "hello"</li>
+            <li>Dynamic intake — adapts to what you provide (upload PRDs for fast-path, or answer step by step)</li>
+            <li>Domain branches for 8 verticals (Healthcare, FinTech, Security, EdTech, AI/ML, B2B SaaS, Consumer, IoT)</li>
+            <li>GBU self-review — Foundry evaluates its own output before delivery</li>
+            <li>Post-forge options: test the agent, generate Sprint 0, spawn team agents</li>
+          </ul>
+          <p style="margin-top:8px;">The old CTO Factory had vendor-specific references — <strong>this version is fully generic</strong>.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item new">
+        <span class="tl-tag active">Active</span>
+        <div class="tl-title">Practical Tips: Claude Code Commands + Project Setup</div>
+        <div class="tl-date">March 19, 2026</div>
+        <div class="tl-body">
+          <ul>
+            <li><strong>Slash commands not working?</strong> Must be in <code>.claude/commands/</code> inside your project root. Launch Claude Code from that root directory.</li>
+            <li><strong>Scaffold ≠ Demo:</strong> Scaffold is the template (click "Use this template"). Memory Game Demo is a finished example — reference only.</li>
+            <li><strong>PDFs not needed:</strong> All course content is already in <code>AICADEMY_UNIFIED_KNOWLEDGE_BASE.md</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <span class="tl-tag active">Active</span>
+        <div class="tl-title">Workshop 1 Kicked Off</div>
+        <div class="tl-date">March 17, 2026</div>
+        <div class="tl-body">
+          <p>The first "From Prompt to A(I) Project" workshop is live. Led by Avi Rabinowitz with Yifat Regular coordinating.</p>
+          <ul>
+            <li>Teams formed (groups of 2–3)</li>
+            <li>Project ideas pitched — SchoolHub, Medical Records Manager, Social Media Manager, AI Music Creator</li>
+            <li>Process: CTO Agent → Scaffold → Sprint 0 → Build → Review → Ship</li>
+            <li>Tools: Claude + Claude Code primary; all other tools welcome</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <span class="tl-tag active">Active</span>
+        <div class="tl-title">GitHub Org + Scaffold Template Ready</div>
+        <div class="tl-date">Active</div>
+        <div class="tl-body">
+          <ul>
+            <li><strong>Organization:</strong> <a href="https://github.com/AIcademy-by-NEAT" target="_blank" rel="noopener" style="color:var(--accent)">github.com/AIcademy-by-NEAT</a></li>
+            <li><strong>Scaffold:</strong> <a href="https://github.com/AIcademy-by-NEAT/scaffold" style="color:var(--accent)" target="_blank" rel="noopener">AIcademy-scaffold</a> — fork to start your project</li>
+            <li><strong>Demo:</strong> <a href="https://github.com/AIcademy-by-NEAT/memory-game-demo" target="_blank" rel="noopener" style="color:var(--accent)">memory-game-demo</a> — reference implementation</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:40px;">
+      <div class="section-label" style="color:var(--gold)">📌 Pinned Resources</div>
+      <div style="height:16px"></div>
+      <div class="pinned-grid">
+        <div class="pinned-card">
+          <h4>🛠️ Tool Recommendations</h4>
+          <ul>
+            <li><strong>LLM Chat:</strong> Claude (primary), ChatGPT, Gemini</li>
+            <li><strong>Coding Agent:</strong> Claude Code CLI (primary)</li>
+            <li><strong>IDE:</strong> VS Code or Windsurf</li>
+            <li><strong>E2E Testing:</strong> Playwright</li>
+            <li><strong>Deployment:</strong> Vercel (free tier)</li>
+            <li>Pro/paid subscriptions strongly recommended</li>
+          </ul>
+        </div>
+        <div class="pinned-card">
+          <h4>📋 The 8-Step Process</h4>
+          <ul>
+            <li>1. Define CTO Agent → Claude Projects</li>
+            <li>2. Sprint 0 — Template → Project → Claude Code</li>
+            <li>3. Sprint 0 — Plan (PRD + TODOs) → CTO Agent</li>
+            <li>4. Sprint 1 — Build → Claude Code + IDE</li>
+            <li>5. Sprint 1 — Review + Demo → CTO Agent</li>
+            <li>6. Sprint 2 — Plan + Build + Ship</li>
+            <li>7. UI/UX Mock + Deploy → Vercel</li>
+            <li>8. Final Demo + Takeaways</li>
+          </ul>
+        </div>
+        <div class="pinned-card">
+          <h4>🎯 Key Frameworks</h4>
+          <ul>
+            <li><strong>GBU:</strong> Good / Bad / Ugly — evaluate every AI output. Check Accuracy, Relevance, Completeness, Bias, Tone, Usability.</li>
+            <li><strong>Creator vs Inspector:</strong> One LLM generates, another reviews. Never ship first drafts.</li>
+            <li><strong>Agent = Prompt + Scope + Rules:</strong> Structured prompt with clear boundaries.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ SETUP ═══════════ -->
+<section id="setup">
+  <div class="container">
+    <div class="section-label">Setup</div>
+    <div class="section-title">Pick Your Platform</div>
+    <p class="section-desc">~5 minutes. Claude Projects recommended for the full experience.</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('claude')">☁️ Claude Projects</button>
+      <button class="tab-btn" onclick="showTab('gemini')">💎 Gemini Gems</button>
+      <button class="tab-btn" onclick="showTab('chatgpt')">🤖 ChatGPT Projects</button>
+    </div>
+
+    <div id="tab-claude" class="tab-panel active">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Create Project</strong><p>Go to <a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--accent)">claude.ai</a> → Projects → New Project → Name: <code>AIcademy Oracle</code></p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Paste System Prompt</strong><p>Open <code>SYSTEM_PROMPT.md</code> → Copy everything → Paste into "Project Instructions"</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Upload Knowledge</strong><p>Click "Add content" → Upload all 3 files from <code>knowledge/</code>: the unified knowledge base, course index, and CPTO Foundry</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Add Examples (optional)</strong><p>Upload files from <code>examples/</code> for richer Oracle context</p></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Add News</strong><p>Upload <code>NEWS_AND_UPDATES.md</code> as project knowledge</p></div></div>
+        <div class="step-item"><div class="step-num">6</div><div class="step-content"><strong>Test</strong><p>Start a conversation → Say "Hi" → Oracle should greet you with active news + options</p></div></div>
+      </div>
+    </div>
+
+    <div id="tab-gemini" class="tab-panel">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Create Gem</strong><p>Go to <a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:var(--accent)">gemini.google.com</a> → Gem manager → New Gem → Name: <code>AIcademy Oracle</code></p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Paste Instructions</strong><p>Open <code>SYSTEM_PROMPT.md</code> → Copy → Paste into Gem instructions. If too long, use the condensed version from the README.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Upload Files</strong><p>Upload all files from <code>knowledge/</code>. Optionally add <code>examples/</code> and <code>NEWS_AND_UPDATES.md</code>.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Save & Test</strong><p>Save the Gem → Open it → Say "Hi"</p></div></div>
+      </div>
+      <p style="margin-top:16px;font-size:0.85rem;color:var(--text-faint);">Gemini Advanced recommended. Gems can be shared via Google Workspace link.</p>
+    </div>
+
+    <div id="tab-chatgpt" class="tab-panel">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Create Project</strong><p>Go to <a href="https://chatgpt.com" target="_blank" rel="noopener" style="color:var(--accent)">chatgpt.com</a> → Projects → New Project → Name: <code>AIcademy Oracle</code></p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Paste Instructions</strong><p>Open <code>SYSTEM_PROMPT.md</code> → Copy → Paste into Instructions. If too long, use the condensed version.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Upload Files</strong><p>Click "Add files" → Upload all from <code>knowledge/</code>, then <code>NEWS_AND_UPDATES.md</code>.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Test</strong><p>Start a chat → Say "Hi"</p></div></div>
+      </div>
+      <p style="margin-top:16px;font-size:0.85rem;color:var(--text-faint);">Plus/Team/Enterprise required. Projects shareable on Team/Enterprise plans.</p>
+    </div>
+
+    <div style="margin-top:32px;">
+      <div class="section-label">Platform Comparison</div>
+      <div style="height:12px"></div>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Feature</th><th>Claude Projects</th><th>Gemini Gems</th><th>ChatGPT Projects</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Prompt length</td><td class="rec">Very long ✦</td><td class="limited">Shorter limit</td><td>Medium limit</td></tr>
+          <tr><td>File upload</td><td class="check">✓ Many formats</td><td class="check">✓ Varies by plan</td><td class="check">✓ Many formats</td></tr>
+          <tr><td>Team sharing</td><td>Team / Enterprise</td><td>Google Workspace</td><td>Team / Enterprise</td></tr>
+          <tr><td>Artifacts</td><td class="rec">Code, HTML, React ✦</td><td class="limited">Limited</td><td>Code, Canvas</td></tr>
+          <tr><td>Best for</td><td class="rec">Full Oracle experience</td><td>Google Workspace teams</td><td>ChatGPT-native teams</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <div class="section-title">Common Questions</div>
+    <p class="section-desc">Answers from the workshop — the questions students actually ask.</p>
+
+    <div class="faq-item open">
+      <button class="faq-q">
+        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        How do I create a CPTO agent for my project?
+      </button>
+      <div class="faq-a"><p>Use the <strong>CPTO Agent Foundry</strong> (<code>knowledge/CPTO_Agent_Foundry.md</code>). Open a <strong>new blank Claude chat</strong> (not the Oracle), upload or paste the Foundry file as the system prompt, and say "hello". It walks you through a guided questionnaire and generates a complete, customized CPTO system prompt. You generate a new one for <strong>each project</strong>.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        Claude Code doesn't recognize my /cto command — what's wrong?
+      </button>
+      <div class="faq-a"><p>Slash commands must be in your <strong>project's</strong> <code>.claude/commands/</code> directory — for example, <code>projects/MyProject/.claude/commands/cto.md</code>. You must launch Claude Code <strong>from the project root</strong> (the folder that contains <code>.claude/</code>). If you <code>cd</code> to the wrong directory, it won't find the commands.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        What's the difference between the Scaffold and the Memory Game Demo?
+      </button>
+      <div class="faq-a"><p>The <strong>Scaffold</strong> (<code>AIcademy-scaffold</code>) is a generic <strong>template</strong> — you create new projects from it using GitHub's "Use this template" button. It gives you folder structure, agent configs, and doc templates — no product-specific code. The <strong>Memory Game Demo</strong> is a <strong>finished example</strong> built from the scaffold. Use it as reference, not as your starting point.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        Do I need to upload the course PDFs?
+      </button>
+      <div class="faq-a"><p>No. All course content has been consolidated into <code>AICADEMY_UNIFIED_KNOWLEDGE_BASE.md</code>. The PDFs are not required for the Oracle or for your projects.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        The example CTO Agent is for "The Arcane Vault" — should I copy it?
+      </button>
+      <div class="faq-a"><p>No — <code>01_CTO_Agent.md</code> is a <strong>reference example</strong> showing what a finished agent looks like for a specific project. For your own project, use the <strong>CPTO Agent Foundry</strong>. It will ask about your specific stack, team, constraints, and domain — then generate a customized agent.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        What's the difference between CTO and CPTO?
+      </button>
+      <div class="faq-a"><p><strong>CPTO = Technical PM</strong> — a merged product + tech role. Best for small teams, solo founders with AI agents, or when one person owns both product decisions and technical architecture. <strong>CTO = pure tech lead</strong> — better when there's a separate product owner. For most workshop projects, CPTO is the right choice.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <p>AIcademy by NEAT · Oracle Setup Guide v2.1 · March 2026</p>
+    <p style="margin-top:4px;">Created by <a href="https://github.com/AIcademy-by-NEAT" target="_blank" rel="noopener">Avi Rabinowitz</a> · SynaptixLabs / NEAT Applied Tech</p>
+  </div>
+</footer>
+
+<script>
+// ─── TAB SWITCHING ───
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── FAQ ACCORDION ───
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // toggle clicked
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>

@@ -26,6 +26,12 @@
 - **Source:** https://github.com/AIcademy-by-NEAT
 - **Contents:** CLAUDE.md (project context), AGENTS.md (CTO/DEV/QA roles, tiered), docs/PRD.md template, architecture + decisions templates, backend/frontend module structure, Playwright E2E setup, sprint folder structure
 
+### 5. CPTO Agent Foundry v3.1
+- **File:** `CPTO_Agent_Foundry.md`
+- **Type:** Standalone generator script — paste into a blank chat to create project-specific CPTO agents
+- **Topics:** CPTO agent creation, dynamic intake questionnaire, domain-specific compliance questions (Healthcare/FinTech/Security/EdTech/AI-ML/B2B SaaS/Consumer/IoT), GBU review method, FLAG escalation protocol, sprint lifecycle, quality gates, design review format, directory conventions, owned files
+- **How it works:** Upload or paste into a new Claude chat → say "hello" → Foundry walks through guided questions → generates a complete, paste-ready CPTO system prompt customized to the student's project
+
 ---
 
 ## Topic Cross-Reference (Student Question → Source)
@@ -46,7 +52,11 @@
 | "How do I write user stories with AI?" | AI for PMs | Slides 40-41 |
 | "What is vibe coding?" | Vibe Coding 101 | Slides 1, 4 |
 | "What's the 8-step process?" | Vibe Coding 101 | Slide 5 |
-| "How do I create a CTO agent?" | Vibe Coding 101 | Slide 6 |
+| "How do I create a CTO agent?" | Vibe Coding 101 + CPTO Foundry | Slide 6 + `CPTO_Agent_Foundry.md` |
+| "How do I create a CPTO agent?" | CPTO Foundry | `CPTO_Agent_Foundry.md` — run as standalone script |
+| "How does the CPTO Foundry work?" | CPTO Foundry | `CPTO_Agent_Foundry.md` §1–§7 |
+| "What is GBU?" | AI for PMs + CPTO Foundry | Slide 22 + Foundry §5.1 |
+| "What is the FLAG protocol?" | CPTO Foundry | `CPTO_Agent_Foundry.md` §5.2 |
 | "How does the scaffold work?" | Vibe Coding 101 | Slide 7 |
 | "How do Dev and QA work together?" | Vibe Coding 101 | Slide 9 |
 | "How does AI code review work?" | Vibe Coding 101 | Slide 10 |
@@ -79,3 +89,15 @@ When a student asks one of these, give the quick answer FIRST, then offer to go 
 
 **"What is RAG?"**
 → RAG = Retrieval-Augmented Generation. Instead of relying on the AI's general knowledge, you give it specific documents to read first, then it answers based on those documents. Like handing an expert the textbook chapter before asking your question.
+
+**"How do I create a CPTO for my project?"**
+→ Use the CPTO Agent Foundry (`CPTO_Agent_Foundry.md`). Open a new blank Claude chat, upload or paste the Foundry file, and say "hello". It walks you through a guided questionnaire and generates a complete, customized CPTO agent prompt for your project. You generate a new CPTO for each project using this master file.
+
+**"My Claude Code slash commands aren't working"**
+→ Commands must be in your project's `.claude/commands/` directory (e.g., `MyProject/.claude/commands/cto.md`). You must launch Claude Code from the project root — the folder that contains `.claude/`. If you run it from the wrong directory, it won't find them.
+
+**"What's the difference between the Scaffold and the Memory Game Demo?"**
+→ The Scaffold is a template — use "Use this template" on GitHub to create new projects from it. The Memory Game Demo is a finished example built from the scaffold — use it as reference, not as your starting point.
+
+**"Do I need the course PDFs?"**
+→ No. All course content is consolidated into `AICADEMY_UNIFIED_KNOWLEDGE_BASE.md`. PDFs are not required.
